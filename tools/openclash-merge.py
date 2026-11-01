@@ -112,6 +112,11 @@ def main(scaffold, ssrdog, tag, out):
 
     cur_items = items(cprox)
     priv_items = [it for it in cur_items if (name_of(it[0]) or '').startswith('[')]
+    # REALITY 节点不接受 uTLS `random` 指纹：Xray 26.10+ 会在服务端判定认证失败
+    # （客户端侧表现为 “received real certificate”）。私有节点一律收敛到 chrome，
+    # 避免 scaffold 里残留 random 时合并后再次把自建节点打进黑洞。
+    priv_items = [[re.sub(r'(\bclient-fingerprint:\s*)random\b', r'\1chrome', l)
+                   for l in it] for it in priv_items]
     old_names = [name_of(it[0]) for it in cur_items]
 
     new_items = ssr_items + tag_items + priv_items

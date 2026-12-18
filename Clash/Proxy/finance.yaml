@@ -1,0 +1,153 @@
+# Finance custom rules: Futu/Moomoo, Tiger extras, Longbridge/LongPort, Firstrade, Schwab/Thinkorswim,
+# OKX extra domains, and crypto/broker rules missing from upstream blackmatrix7 YAMLs.
+payload:
+  # Futu / Moomoo
+  # Quote endpoints that connect by IP without hostname/SNI
+  - IP-CIDR,170.106.49.68/32,no-resolve
+  - IP-CIDR,170.106.49.111/32,no-resolve
+  - IP-CIDR,170.106.201.73/32,no-resolve
+  - IP-CIDR,170.106.201.247/32,no-resolve
+  - DOMAIN-SUFFIX,futunn.com
+  - DOMAIN-SUFFIX,futu5.com
+  - DOMAIN-SUFFIX,futuau.com
+  - DOMAIN-SUFFIX,futuesop.com
+  - DOMAIN-SUFFIX,futufin.com
+  - DOMAIN-SUFFIX,futuhn.com
+  - DOMAIN-SUFFIX,futuniuniu.com
+  - DOMAIN-SUFFIX,futustatic.com
+  - DOMAIN-SUFFIX,fututrade.com
+  - DOMAIN-SUFFIX,fututrustee.com
+  - DOMAIN-SUFFIX,moomoo.com
+  - DOMAIN-SUFFIX,moomoo.com.au
+  - DOMAIN-SUFFIX,moomoo.com.sg
+  - DOMAIN-SUFFIX,moomoo.com.my
+  - DOMAIN-SUFFIX,moomooequity.com
+  - DOMAIN-SUFFIX,moomootrustee.com
+  - DOMAIN-SUFFIX,api.moomoobull.com
+  - DOMAIN-SUFFIX,openapi.futunn.com
+  - DOMAIN-SUFFIX,openapi.moomoo.com
+  # Tiger Brokers
+  - DOMAIN-SUFFIX,tigerbrokers.com
+  - DOMAIN-SUFFIX,tigerbrokers.com.au
+  - DOMAIN-SUFFIX,tigerbrokers.com.sg
+  - DOMAIN-SUFFIX,tigersecurities.com
+  - DOMAIN-SUFFIX,itigergrowth.com
+  - DOMAIN-SUFFIX,quant.itigerup.com
+  - DOMAIN-SUFFIX,upfintech.com
+  # Longbridge / LongPort
+  - DOMAIN-SUFFIX,longbridge.com
+  - DOMAIN-SUFFIX,longbridge.cn
+  - DOMAIN-SUFFIX,longbridge.cloud
+  - DOMAIN-SUFFIX,longbridge.global
+  - DOMAIN-SUFFIX,longbridge.hk
+  - DOMAIN-SUFFIX,longbridge.sg
+  - DOMAIN-SUFFIX,longbridgeapp.com
+  - DOMAIN-SUFFIX,longbridgehk.com
+  - DOMAIN-SUFFIX,open.longbridge.com
+  - DOMAIN-SUFFIX,openapi.longbridge.cn
+  - DOMAIN-SUFFIX,openapi-quote.longbridge.cn
+  - DOMAIN-SUFFIX,openapi-trade.longbridge.cn
+  - DOMAIN-SUFFIX,longportapp.cn
+  - DOMAIN-SUFFIX,longportapp.com
+  - DOMAIN-SUFFIX,lbkrs.com
+  # Firstrade
+  - DOMAIN-SUFFIX,firstrade.com
+  - DOMAIN-SUFFIX,help.firstrade.info
+  - DOMAIN-SUFFIX,cdn.firstrade.com
+  - DOMAIN-SUFFIX,share.firstrade.com
+  # Cryptocurrency exchanges. Keep these as exact suffixes rather than broad
+  # keywords so similarly named phishing or unrelated domains are not captured.
+  # OKX / OKLink / X Layer
+  - DOMAIN-SUFFIX,okx-dns.com
+  - DOMAIN-SUFFIX,okx-dns1.com
+  - DOMAIN-SUFFIX,okx-dns2.com
+  - DOMAIN-SUFFIX,okx.ac
+  - DOMAIN-SUFFIX,okx.cab
+  - DOMAIN-SUFFIX,okx.com.cdn.cloudflare.net
+  - DOMAIN-SUFFIX,xlayer.tech
+  # Binance / BNB Chain
+  - DOMAIN-SUFFIX,binance.co
+  - DOMAIN-SUFFIX,binance.info
+  - DOMAIN-SUFFIX,binance.net
+  - DOMAIN-SUFFIX,binance.org
+  - DOMAIN-SUFFIX,binance.vision
+  - DOMAIN-SUFFIX,binanceapi.com
+  - DOMAIN-SUFFIX,bnbchain.org
+  # BIT / BiyaPay
+  - DOMAIN-SUFFIX,bit.com
+  - DOMAIN-SUFFIX,bitexch.co
+  - DOMAIN-SUFFIX,biyapay.com
+  # Coinbase / Base
+  - DOMAIN-SUFFIX,base.org
+  - DOMAIN-SUFFIX,basescan.org
+  - DOMAIN-SUFFIX,cbhq.net
+  - DOMAIN-SUFFIX,coinbasecloud.net
+  - DOMAIN-SUFFIX,coinbasewallet.com
+  # Other major centralized exchanges
+  - DOMAIN-SUFFIX,bingx.com
+  - DOMAIN-SUFFIX,bitget.com
+  - DOMAIN-SUFFIX,bitgetwallet.com
+  - DOMAIN-SUFFIX,bitmart.com
+  - DOMAIN-SUFFIX,bybit.eu
+  - DOMAIN-SUFFIX,coinex.com
+  - DOMAIN-SUFFIX,crypto.com
+  - DOMAIN-SUFFIX,deribit.com
+  - DOMAIN-SUFFIX,gate.com
+  - DOMAIN-SUFFIX,htx.com
+  - DOMAIN-SUFFIX,mexc.co
+  - DOMAIN-SUFFIX,osl.com
+  - DOMAIN-SUFFIX,phemex.com
+  - DOMAIN-SUFFIX,upbit.com
+  # Bitcoin / Ethereum and common infrastructure
+  - DOMAIN-SUFFIX,bitcoincore.org
+  - DOMAIN-SUFFIX,blockstream.info
+  - DOMAIN-SUFFIX,mempool.space
+  # Major public chains and explorers
+  - DOMAIN-SUFFIX,aptosfoundation.org
+  - DOMAIN-SUFFIX,aptoslabs.com
+  - DOMAIN-SUFFIX,aptoscan.com
+  - DOMAIN-SUFFIX,arbiscan.io
+  - DOMAIN-SUFFIX,cardano.org
+  - DOMAIN-SUFFIX,cardanoscan.io
+  - DOMAIN-SUFFIX,celestia.org
+  - DOMAIN-SUFFIX,chain.link
+  - DOMAIN-SUFFIX,cosmos.network
+  - DOMAIN-SUFFIX,near.org
+  - DOMAIN-SUFFIX,nearblocks.io
+  - DOMAIN-SUFFIX,polygon.technology
+  - DOMAIN-SUFFIX,polygonscan.com
+  - DOMAIN-SUFFIX,polkadot.network
+  - DOMAIN-SUFFIX,ripple.com
+  - DOMAIN-SUFFIX,solscan.io
+  - DOMAIN-SUFFIX,stellar.org
+  - DOMAIN-SUFFIX,subscan.io
+  - DOMAIN-SUFFIX,sui.io
+  - DOMAIN-SUFFIX,suiscan.xyz
+  - DOMAIN-SUFFIX,ton.org
+  - DOMAIN-SUFFIX,tonapi.io
+  - DOMAIN-SUFFIX,tonviewer.com
+  - DOMAIN-SUFFIX,tron.network
+  - DOMAIN-SUFFIX,xrpl.org
+  - DOMAIN-SUFFIX,xrpscan.com
+  # Wallets, DeFi, market data, RPC and Web3 infrastructure
+  - DOMAIN-SUFFIX,alchemy.com
+  - DOMAIN-SUFFIX,alchemyapi.io
+  - DOMAIN-SUFFIX,ankr.com
+  - DOMAIN-SUFFIX,coinglass.com
+  - DOMAIN-SUFFIX,curve.fi
+  - DOMAIN-SUFFIX,drpc.org
+  - DOMAIN-SUFFIX,hyperliquid.xyz
+  - DOMAIN-SUFFIX,infura.io
+  - DOMAIN-SUFFIX,metamask.io
+  - DOMAIN-SUFFIX,nodereal.io
+  - DOMAIN-SUFFIX,polymarket.com
+  - DOMAIN-SUFFIX,quicknode.com
+  - DOMAIN-SUFFIX,safepal.com
+  - DOMAIN-SUFFIX,trustwallet.com
+  - DOMAIN-SUFFIX,walletconnect.com
+  - DOMAIN-SUFFIX,walletconnect.org
+  - DOMAIN-SUFFIX,schwab.com
+  - DOMAIN-SUFFIX,schwabapi.com
+  - DOMAIN-SUFFIX,thinkorswim.com
+  - DOMAIN-KEYWORD,schwab
+  - DOMAIN-KEYWORD,thinkorswim

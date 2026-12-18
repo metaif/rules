@@ -1,0 +1,4 @@
+# Custom proxy destinations
+payload:
+  - DOMAIN-SUFFIX,hls.dscxru.cn
+  - DOMAIN-SUFFIX,qldjxf.cn

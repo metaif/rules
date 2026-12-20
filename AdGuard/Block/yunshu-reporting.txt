@@ -1,25 +1,24 @@
-! Title: YunShu / Eagleyun (E-云枢) reporting and cloud API endpoints (LAN)
-! Description: Block YunShu (com.eagleyun.sase) cloud reporting. The app sends all telemetry/log/report traffic (logs/events, logs/dlp, device reports, file upload URLs) to the same API gateway host used for login, policy sync and tunnel control, so DNS-layer filtering cannot isolate reporting paths without also blocking those functions. Also blocks the bundled Avira cloud detection/telemetry endpoints (local engine unaffected).
+! Title: YunShu / Eagleyun (E-云枢) auxiliary telemetry, cloud lookup and upload storage (LAN)
+! Description: Block YunShu (com.eagleyun.sase) non-essential auxiliary reporting while keeping its remote-assistance/remote-desktop path usable. YunShu's own API (login, policy, tunnel config, remote-desk control/session heartbeat AND log/device reports) all share sp.eagleyun.cn, so DNS filtering cannot block those report paths without breaking remote connection; sp.* is intentionally NOT blocked here. Blocked here: bundled Avira cloud detection/auth endpoints and the Tencent Cloud COS upload bucket used for file/video report uploads. Oray Sunlogin remote-desktop domains and static CDN are also intentionally NOT blocked.
 ! Homepage: https://github.com/metaif/rules
 ! Last modified: 20 Dec 2026
 !
-! [1] API gateways: reporting + login + policy + tunnel control share these hosts.
-!     Blocking these stops YunShu reporting but also the app's cloud functions.
-||sp.eagleyun.cn^
-||sp.pre.eagleyun.cn^
-||sp.daily.eagleyun.cn^
-||sp.daily.eagleyun.com^
-||sp.debug.eagleyun.cn^
-!
-! [2] Bundled Avira engine cloud detection/auth (third-party, not YunShu's own API).
+! [1] Bundled Avira engine cloud detection / auth (third-party; local engine unaffected).
 !     Remove these two lines if antivirus cloud lookup is needed.
 ||prod.tl.avira.com^
 ||prod-auth.eu1.apc.avira.com^
 !
-! Intentionally NOT blocked (observed/static, not reporting):
+! [2] YunShu report/file/video upload storage (Tencent Cloud COS, Shanghai).
+!     Stops uploads of DLP/EDR evidence, screenshots and videos fetched via get_upload_url.
+!     Broad wildcard: remove this line if unrelated Tencent Cloud apps break.
+||cos.ap-shanghai.myqcloud.com^
+!
+! Intentionally NOT blocked:
+!   sp.eagleyun.cn, sp.pre.eagleyun.cn, sp.daily.eagleyun.cn, sp.daily.eagleyun.com,
+!   sp.debug.eagleyun.cn          (shared API gateway: remote-desk control + app reports)
+!   *.oray.com, *.oray.net, *.sunlogin.oray.com, *.remote.oray.cn, d.sunlogin.com
+!                                 (Oray Sunlogin SDK powering YunShu remote desktop)
 !   cdn.eagleyun.com, www.eagleyun.com, brizoo.eagleyun.com,
 !   pkg-cdn-hz0.sase.eagleyun.com, eagleyun-static-1306490570.file.myqcloud.com,
 !   sase-static.oss-cn-hangzhou.aliyuncs.com   (static assets / portal / packages)
-!   *.cos.ap-shanghai.myqcloud.com, *.file.myqcloud.com (upload targets returned at
-!     runtime; too broad, would hit unrelated Tencent Cloud apps)
-!   *.oray.com, *.oray.net, *.sunlogin.oray.com (Oray remote-assistance SDK)
+!   dsec-tunnel-v1.eagleyun.com, dummy1.eagleyun.com   (tunnel / DNS probe)

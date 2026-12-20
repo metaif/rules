@@ -1,0 +1,8 @@
+! Title: China Unicom sensitive upload endpoints (LAN)
+! Description: Block China Unicom smart-home / CuInform sensitive upload endpoints. ONT TR-069 management WAN (VLAN 28) bypasses this router; this list only protects LAN clients.
+! Homepage: https://github.com/metaif/rules
+! Last modified: 20 Dec 2026
+!
+||smarthome.chinaunicom.cn^
+||cjyw.smarthome.chinaunicom.cn^
+||sjcj.smarthome.chinaunicom.cn^

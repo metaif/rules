@@ -1,0 +1,25 @@
+! Title: YunShu / Eagleyun (E-云枢) reporting and cloud API endpoints (LAN)
+! Description: Block YunShu (com.eagleyun.sase) cloud reporting. The app sends all telemetry/log/report traffic (logs/events, logs/dlp, device reports, file upload URLs) to the same API gateway host used for login, policy sync and tunnel control, so DNS-layer filtering cannot isolate reporting paths without also blocking those functions. Also blocks the bundled Avira cloud detection/telemetry endpoints (local engine unaffected).
+! Homepage: https://github.com/metaif/rules
+! Last modified: 20 Dec 2026
+!
+! [1] API gateways: reporting + login + policy + tunnel control share these hosts.
+!     Blocking these stops YunShu reporting but also the app's cloud functions.
+||sp.eagleyun.cn^
+||sp.pre.eagleyun.cn^
+||sp.daily.eagleyun.cn^
+||sp.daily.eagleyun.com^
+||sp.debug.eagleyun.cn^
+!
+! [2] Bundled Avira engine cloud detection/auth (third-party, not YunShu's own API).
+!     Remove these two lines if antivirus cloud lookup is needed.
+||prod.tl.avira.com^
+||prod-auth.eu1.apc.avira.com^
+!
+! Intentionally NOT blocked (observed/static, not reporting):
+!   cdn.eagleyun.com, www.eagleyun.com, brizoo.eagleyun.com,
+!   pkg-cdn-hz0.sase.eagleyun.com, eagleyun-static-1306490570.file.myqcloud.com,
+!   sase-static.oss-cn-hangzhou.aliyuncs.com   (static assets / portal / packages)
+!   *.cos.ap-shanghai.myqcloud.com, *.file.myqcloud.com (upload targets returned at
+!     runtime; too broad, would hit unrelated Tencent Cloud apps)
+!   *.oray.com, *.oray.net, *.sunlogin.oray.com (Oray remote-assistance SDK)
